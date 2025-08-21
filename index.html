@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Báo Giá Thi Công</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 sm:p-6 md:p-8">
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-8 sm:p-10">
+        <!-- Header -->
+        <header class="flex justify-between items-start mb-10">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-bold text-blue-600">BÁO GIÁ SỬA CHỮA</h1>
+                <p class="text-gray-600 mt-2">Bên thi công: <span class="font-semibold text-gray-800">Công ty Đại Phú Hoàng Hà Nội</span></p>
+                <p class="text-sm text-gray-400 mt-1">Người phụ trách: Nguyễn Đỗ Anh Quân</p>
+            </div>
+            <div class="text-right">
+                <p class="font-semibold text-gray-700">Ngày báo giá:</p>
+                <p class="text-gray-600" id="quote-date"></p>
+                <button onclick="window.print()" class="no-print mt-4 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    <i class="fas fa-print mr-2"></i>
+                    In báo giá
+                </button>
+            </div>
+        </header>
+
+        <!-- Project Info -->
+        <div class="mb-10 border-t pt-6">
+             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                    <p class="font-medium text-gray-500">Kính gửi:</p>
+                    <p class="text-lg font-semibold text-gray-800">Chú Hoàng</p>
+                </div>
+                <div>
+                    <p class="font-medium text-gray-500">Địa chỉ công trình:</p>
+                    <p class="text-lg font-semibold text-gray-800">82/5 Nguyễn An Ninh</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quote Table -->
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse" id="quote-table">
+                <thead class="bg-gray-100 border-b-2 border-gray-200">
+                    <tr>
+                        <th class="p-4 font-bold text-sm text-gray-600 uppercase tracking-wider text-center">STT</th>
+                        <th class="p-4 font-bold text-sm text-gray-600 uppercase tracking-wider">Hạng mục công việc</th>
+                        <th class="p-4 font-bold text-sm text-gray-600 uppercase tracking-wider text-center">Đơn vị</th>
+                        <th class="p-4 font-bold text-sm text-gray-600 uppercase tracking-wider text-center">SL</th>
+                        <th class="p-4 font-bold text-sm text-gray-600 uppercase tracking-wider text-right">Đơn giá</th>
+                        <th class="p-4 font-bold text-sm text-gray-600 uppercase tracking-wider text-right">Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    <!-- Item 1 -->
+                    <tr>
+                        <td class="p-4 text-gray-700 text-center align-top">1</td>
+                        <td class="p-4 text-gray-800 align-top font-medium">Tháo dỡ mái tôn cũ</td>
+                        <td class="p-4 text-gray-700 text-center align-top">cv</td>
+                        <td class="p-4 text-gray-700 text-center align-top">1</td>
+                        <td class="p-4 text-gray-700 text-right align-top">600,000</td>
+                        <td class="p-4 text-gray-800 font-semibold text-right align-top" data-amount="600000">600,000</td>
+                    </tr>
+                    <!-- Item 2 -->
+                    <tr>
+                        <td class="p-4 text-gray-700 text-center align-top">2</td>
+                        <td class="p-4 text-gray-800 align-top font-medium">
+                            Lắp đặt mái mới, khung sắt mới
+                            <p class="text-sm text-gray-500 font-normal mt-1">Tôn liên doanh 1 lớp dày 4 ly</p>
+                        </td>
+                        <td class="p-4 text-gray-700 text-center align-top">m²</td>
+                        <td class="p-4 text-gray-700 text-center align-top">20</td>
+                        <td class="p-4 text-gray-700 text-right align-top">380,000</td>
+                        <td class="p-4 text-gray-800 font-semibold text-right align-top" data-amount="7600000">7,600,000</td>
+                    </tr>
+                    <!-- Item 3 -->
+                    <tr>
+                        <td class="p-4 text-gray-700 text-center align-top">3</td>
+                        <td class="p-4 text-gray-800 align-top font-medium">Xử lý chống thấm trần thẳng ô cầu thang nhìn lên</td>
+                        <td class="p-4 text-gray-700 text-center align-top">cv</td>
+                        <td class="p-4 text-gray-700 text-center align-top">1</td>
+                        <td class="p-4 text-gray-700 text-right align-top">3,000,000</td>
+                        <td class="p-4 text-gray-800 font-semibold text-right align-top" data-amount="3000000">3,000,000</td>
+                    </tr>
+                    <!-- Item 4 -->
+                    <tr>
+                        <td class="p-4 text-gray-700 text-center align-top">4</td>
+                        <td class="p-4 text-gray-800 align-top font-medium">Phá vách ngăn phòng thờ T2, vận chuyển phế thải xuống T1, trát vá lại cạnh tường</td>
+                        <td class="p-4 text-gray-700 text-center align-top">cv</td>
+                        <td class="p-4 text-gray-700 text-center align-top">1</td>
+                        <td class="p-4 text-gray-700 text-right align-top">2,500,000</td>
+                        <td class="p-4 text-gray-800 font-semibold text-right align-top" data-amount="2500000">2,500,000</td>
+                    </tr>
+                    <!-- Sub-item -->
+                    <tr>
+                        <td class="p-4 text-gray-700 text-center align-top">-</td>
+                        <td class="p-4 text-gray-600 italic align-top">Tháo dỡ điều hòa</td>
+                        <td class="p-4 text-gray-700 text-center align-top">cv</td>
+                        <td class="p-4 text-gray-700 text-center align-top">1</td>
+                        <td class="p-4 text-gray-700 text-right align-top">300,000</td>
+                        <td class="p-4 text-gray-800 font-semibold text-right align-top" data-amount="300000">300,000</td>
+                    </tr>
+                    <!-- Item 5 -->
+                    <tr>
+                        <td class="p-4 text-gray-700 text-center align-top">5</td>
+                        <td class="p-4 text-gray-800 align-top font-medium">
+                            Nâng sân và phòng ngoài T1 lên 15 - 20 cm
+                            <p class="text-sm text-gray-500 font-normal mt-1">Đơn giá cho nhân công cán, lát gạch. Đơn giá cát hay thay đổi</p>
+                        </td>
+                        <td class="p-4 text-gray-700 text-center align-top">m²</td>
+                        <td class="p-4 text-gray-700 text-center align-top">36</td>
+                        <td class="p-4 text-gray-700 text-right align-top">200,000</td>
+                        <td class="p-4 text-gray-800 font-semibold text-right align-top" data-amount="7200000">7,200,000</td>
+                    </tr>
+                    <!-- Item 6 -->
+                    <tr>
+                        <td class="p-4 text-gray-700 text-center align-top">6</td>
+                        <td class="p-4 text-gray-800 align-top font-medium">Đục nẫng cửa chính 2 lớp cửa, trát hoàn thiện</td>
+                        <td class="p-4 text-gray-700 text-center align-top">cv</td>
+                        <td class="p-4 text-gray-700 text-center align-top">1</td>
+                        <td class="p-4 text-gray-700 text-right align-top">5,000,000</td>
+                        <td class="p-4 text-gray-800 font-semibold text-right align-top" data-amount="5000000">5,000,000</td>
+                    </tr>
+                    <!-- Item 7 -->
+                     <tr>
+                        <td class="p-4 text-gray-700 text-center align-top">7</td>
+                        <td class="p-4 text-gray-800 align-top font-medium">Cạo bỏ lớp sơn cũ, bong tróc trên phòng ngủ T2 phía trong, chống thấm, trát vá lại</td>
+                        <td class="p-4 text-gray-700 text-center align-top">cv</td>
+                        <td class="p-4 text-gray-700 text-center align-top">1</td>
+                        <td class="p-4 text-gray-700 text-right align-top">1,500,000</td>
+                        <td class="p-4 text-gray-800 font-semibold text-right align-top" data-amount="1500000">1,500,000</td>
+                    </tr>
+                    <!-- Item 8 -->
+                    <tr>
+                        <td class="p-4 text-gray-700 text-center align-top">8</td>
+                        <td class="p-4 text-gray-800 align-top font-medium">Đục chân tường T1 một số chỗ, chống thấm trát vá lại</td>
+                        <td class="p-4 text-gray-700 text-center align-top">cv</td>
+                        <td class="p-4 text-gray-700 text-center align-top">1</td>
+                        <td class="p-4 text-gray-700 text-right align-top">1,500,000</td>
+                        <td class="p-4 text-gray-800 font-semibold text-right align-top" data-amount="1500000">1,500,000</td>
+                    </tr>
+                    <!-- Item 9 -->
+                    <tr>
+                        <td class="p-4 text-gray-700 text-center align-top">9</td>
+                        <td class="p-4 text-gray-800 align-top font-medium">
+                            Vách tấm panel phòng thờ
+                            <p class="text-sm text-gray-500 font-normal mt-1">Ít thì đơn giá sẽ cao, nhiều đơn giá sẽ thấp</p>
+                        </td>
+                        <td class="p-4 text-gray-700 text-center align-top">m²</td>
+                        <td class="p-4 text-gray-700 text-center align-top">...</td>
+                        <td class="p-4 text-gray-700 text-right align-top">550,000</td>
+                        <td class="p-4 text-gray-800 font-semibold text-right align-top" data-amount="0">...</td>
+                    </tr>
+                    <!-- Item 10 -->
+                    <tr>
+                        <td class="p-4 text-gray-700 text-center align-top">10</td>
+                        <td class="p-4 text-gray-800 align-top font-medium">
+                            Sơn lại trong nhà
+                            <p class="text-sm text-gray-500 font-normal mt-1">Jotun/Maxilite: 50,000/m², Dulux: 60,000/m²</p>
+                        </td>
+                        <td class="p-4 text-gray-700 text-center align-top">m²</td>
+                        <td class="p-4 text-gray-700 text-center align-top">...</td>
+                        <td class="p-4 text-gray-700 text-right align-top">...</td>
+                        <td class="p-4 text-gray-800 font-semibold text-right align-top" data-amount="0">...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Footer with Total -->
+        <div class="mt-8 pt-6 border-t-2 border-gray-200">
+            <div class="flex justify-end">
+                <div class="w-full max-w-md">
+                    <div class="bg-blue-50 rounded-lg p-4">
+                        <div class="flex justify-between items-center flex-wrap-nowrap space-x-4">
+                            <span class="text-base font-semibold text-gray-700 whitespace-nowrap">Tổng cộng (Tạm tính):</span>
+                            <span id="grand-total" class="text-xl font-bold text-blue-600 whitespace-nowrap"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="mt-10 pt-6 border-t">
+             <h3 class="text-base font-semibold text-gray-700">Các hạng mục khác:</h3>
+             <ul class="list-disc list-inside text-gray-600 mt-2 space-y-1">
+                <li>Nâng cổng sắt: Thỏa thuận sau</li>
+                <li>Làm tấm mái nhựa thông minh: Thỏa thuận sau</li>
+             </ul>
+             <h3 class="text-base font-semibold text-gray-700 mt-4">Ghi chú chung:</h3>
+             <p class="text-gray-600 mt-2">Vật tư sẽ được thanh toán theo Hóa Đơn.</p>
+        </div>
+
+        <!-- Signature -->
+        <div class="mt-16 pt-8 border-t">
+            <div class="grid grid-cols-2 gap-8">
+                <div class="text-center">
+                    <p class="font-semibold text-gray-800">Khách hàng</p>
+                    <p class="text-sm text-gray-500">(Ký và ghi rõ họ tên)</p>
+                    <div class="mt-20"></div>
+                </div>
+                <div class="text-center">
+                    <p class="font-semibold text-gray-800">Bên thi công</p>
+                    <p class="text-sm text-gray-500">(Ký và ghi rõ họ tên)</p>
+                     <div class="mt-20"></div>
+                    <p class="mt-2 font-semibold">Công ty Đại Phú Hoàng Hà Nội</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Set current date
+        const dateElement = document.getElementById('quote-date');
+        const today = new Date();
+        const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+        dateElement.textContent = today.toLocaleDateString('vi-VN', options);
+
+        // Calculate and display grand total
+        function calculateTotal() {
+            const table = document.getElementById('quote-table');
+            const rows = table.querySelectorAll('tbody tr');
+            let total = 0;
+            rows.forEach(row => {
+                const amountCell = row.querySelector('[data-amount]');
+                if (amountCell) {
+                    const amount = parseFloat(amountCell.getAttribute('data-amount'));
+                    if (!isNaN(amount)) {
+                        total += amount;
+                    }
+                }
+            });
+            const totalElement = document.getElementById('grand-total');
+            totalElement.textContent = new Intl.NumberFormat('vi-VN').format(total) + ' VNĐ';
+        }
+
+        // Run calculation on page load
+        window.onload = calculateTotal;
+    </script>
+</body>
+</html>
